@@ -1,6 +1,22 @@
-# Anthropic Quickstarts
+# Anthropic Quickstarts (Fork)
 
-Anthropic Quickstarts is a collection of projects designed to help developers quickly get started with building  applications using the Anthropic API. Each quickstart provides a foundation that you can easily build upon and customize for your specific needs.
+Этот репозиторий является форком оригинального проекта **Anthropic Quickstarts** от Anthropic.
+
+## 🚀 Улучшения в этом Pull Request
+
+*   **Улучшена структура проекта:** Добавлен файл `.gitignore` для исключения служебных файлов и папок.
+
+## 🔗 Оригинальный проект
+
+Для получения полной информации о **Anthropic Quickstarts** и его использовании, пожалуйста, обратитесь к оригинальному репозиторию:
+
+**[anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts)**
+
+---
+
+## Anthropic Quickstarts
+
+Anthropic Quickstarts is a collection of projects designed to help developers quickly get started with building applications using the Anthropic API. Each quickstart provides a foundation that you can easily build upon and customize for your specific needs.
 
 ## Getting Started
 
