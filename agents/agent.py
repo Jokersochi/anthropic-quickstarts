@@ -18,9 +18,9 @@ from .utils.tool_util import execute_tools
 class ModelConfig:
     """Configuration settings for Claude model parameters."""
 
-    model: str = "claude-sonnet-4-20250514"
+    model: str = "claude-opus-4-8"
     max_tokens: int = 4096
-    temperature: float = 1.0
+    temperature: float | None = None  # not supported on Opus 4.7+
     context_window_tokens: int = 180000
 
 
@@ -77,15 +77,17 @@ class Agent:
         Returns a dict with base parameters from config, with any
         message_params overriding conflicting keys.
         """
-        return {
+        params: dict[str, Any] = {
             "model": self.config.model,
             "max_tokens": self.config.max_tokens,
-            "temperature": self.config.temperature,
             "system": self.system,
             "messages": self.history.format_for_api(),
             "tools": [tool.to_dict() for tool in self.tools],
             **self.message_params,
         }
+        if self.config.temperature is not None:
+            params["temperature"] = self.config.temperature
+        return params
 
     async def _agent_loop(self, user_input: str) -> list[dict[str, Any]]:
         """Process user input and handle tool calls in a loop"""
@@ -99,10 +101,7 @@ class Agent:
             self.history.truncate()
             params = self._prepare_message_params()
 
-            response = self.client.messages.create(
-                **params,
-                extra_headers={"anthropic-beta": "code-execution-2025-05-22"}
-            )
+            response = self.client.messages.create(**params)
             tool_calls = [
                 block for block in response.content if block.type == "tool_use"
             ]

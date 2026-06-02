@@ -9,7 +9,7 @@ class WebSearchServerTool:
     """Web search server tool that uses Anthropic's server tool format."""
     
     name: str = "web_search"
-    type: str = "web_search_20250305"
+    type: str = "web_search_20260209"
     max_uses: Optional[int] = None
     allowed_domains: Optional[list[str]] = None
     blocked_domains: Optional[list[str]] = None
